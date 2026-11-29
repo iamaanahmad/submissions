@@ -8,6 +8,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 - [Judge walkthrough with labelled speech evidence](./judge-walkthrough.md)
 - [Project description and Kiro write-up](./devpost-entry.md)
 - [Checked speech-model feasibility probe](./voice-model-probe/README.md)
+- [Tested parser follow-up patch](./source-patches/avoid-false-spoken-item-splits.patch) (reduces false item splitting; original app source and live apps are not updated yet)
 - [Bill app synthetic-audio check](./evidence/bill-synthetic-audio-20261127.png) (desktop fake microphone; no human speech)
 - [Order app recorded-speech check](./evidence/order-lecture-audio-20261127.png) (human Hinglish lecture clip; three false order items)
 - [Bill app recorded-speech check](./evidence/bill-lecture-audio-20261127.png) (same clip; three false bill lines)
