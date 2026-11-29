@@ -14,6 +14,20 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 - [Bill app recorded-speech check](./evidence/bill-lecture-audio-20261127.png) (same clip; three false bill lines)
 - [Kiroween 2026 rules](https://kiroween.devpost.com/rules)
 
+## Apply the parser fix to the app source
+
+The public patch reduces false item splitting when unrelated speech contains a number but no unit. It applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
+
+```sh
+git switch main
+curl -fL https://raw.githubusercontent.com/iamaanahmad/submissions/submission/awaaz-kit/awaaz-kit/source-patches/avoid-false-spoken-item-splits.patch -o /tmp/awaaz-spoken-items.patch
+git apply --check /tmp/awaaz-spoken-items.patch
+git apply /tmp/awaaz-spoken-items.patch
+corepack pnpm exec vitest run packages/intent-engine/src/segment.speech.test.ts
+```
+
+Run these commands inside the Awaaz Kit app repository. Review the change before deploying it. The original repository still needs owner write access for the agent to publish the fix there.
+
 ## Judge walkthrough
 
 1. Open [Order Awaaz](https://awaazkit.vercel.app/order/). If its catalog is empty, select **Load demo shop**. Choose a labelled sample or type a shopping request. Review the matched items and confirm the order.
