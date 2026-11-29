@@ -12,6 +12,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 - [Bill app synthetic-audio check](./evidence/bill-synthetic-audio-20261127.png) (desktop fake microphone; no human speech)
 - [Order app recorded-speech check](./evidence/order-lecture-audio-20261127.png) (human Hinglish lecture clip; three false order items)
 - [Bill app recorded-speech check](./evidence/bill-lecture-audio-20261127.png) (same clip; three false bill lines)
+- [Exact false lines from both live review screens](./evidence/lecture-false-lines-20261129.md) (transcript replay; not a new audio check)
 - [Kiroween 2026 rules](https://kiroween.devpost.com/rules)
 
 ## Apply the parser fix to the app source
