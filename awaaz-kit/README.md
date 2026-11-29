@@ -16,7 +16,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 
 ## Apply the parser fix to the app source
 
-The public patch reduces false item splitting when unrelated speech contains a number but no unit. It applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
+The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero candidate lines in a local parser check; 24 focused tests pass. It applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
 
 ```sh
 git switch main

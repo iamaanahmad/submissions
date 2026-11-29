@@ -1,29 +1,26 @@
-From 63b44feac4b24b6e8c4ccd95accf444df7c86a4d Mon Sep 17 00:00:00 2001
-From: iamaanahmad <114710254+iamaanahmad@users.noreply.github.com>
-Date: Sun, 29 Nov 2026 01:49:45 +0000
-Subject: [PATCH] Avoid splitting unrelated speech into item lines
-
-Co-authored-by: tin-computer[bot] <277149838+tin-computer[bot]@users.noreply.github.com>
----
- packages/intent-engine/src/segment.speech.test.ts | 4 ++++
- packages/intent-engine/src/segment.ts             | 5 ++++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
-
 diff --git a/packages/intent-engine/src/segment.speech.test.ts b/packages/intent-engine/src/segment.speech.test.ts
-index a71fc67..470ae7a 100644
+index a71fc67..45ec785 100644
 --- a/packages/intent-engine/src/segment.speech.test.ts
 +++ b/packages/intent-engine/src/segment.speech.test.ts
-@@ -54,4 +54,8 @@ describe('item segmentation for spoken orders', () => {
+@@ -54,4 +54,16 @@ describe('item segmentation for spoken orders', () => {
    it('keeps a multi-word product together and does not split on "de do"', () => {
      expect(lines('2 kilo basmati chawal de do')).toEqual([['basmati chawal', 2000, 'kg']]);
    });
 +
 +  it('does not split ordinary speech after a number without a unit', () => {
-+    expect(lines('document ek presentation banana spoken tutorial mein')).toHaveLength(1);
++    expect(lines('document ek presentation banana spoken tutorial mein')).toEqual([]);
++  });
++
++  it('does not turn a human lecture transcript into shopping items', () => {
++    expect(lines('libreoffice impress में एक प्रस्तुति document बनाना और बुनियादी formatting के इस spoken tutorial में आपका स्वागत है')).toEqual([]);
++  });
++
++  it('keeps a short unitless shop request for review', () => {
++    expect(lines('two biscuit')).toEqual([['biscuit', 2000, null]]);
 +  });
  });
 diff --git a/packages/intent-engine/src/segment.ts b/packages/intent-engine/src/segment.ts
-index b3f7c04..cc7c2aa 100644
+index b3f7c04..4839b5d 100644
 --- a/packages/intent-engine/src/segment.ts
 +++ b/packages/intent-engine/src/segment.ts
 @@ -77,6 +77,7 @@ export function segmentTokens(tokens: readonly NormalizedToken[]): NormalizedTok
@@ -44,17 +41,24 @@ index b3f7c04..cc7c2aa 100644
    };
 @@ -98,10 +100,11 @@ export function segmentTokens(tokens: readonly NormalizedToken[]): NormalizedTok
      const quantity = token.kind === 'number' && !(prevWord !== null && GIVE_VERBS.has(prevWord));
- 
+
      if (quantity && hasNumber && hasPhrase && !phraseFirst) flush();
 -    else if (isPhraseWord(word) && hasNumber && phraseFirst) flush();
 +    else if (isPhraseWord(word) && hasNumber && hasUnit && phraseFirst) flush();
- 
+
      current.push(token);
      if (quantity) hasNumber = true;
 +    if (token.kind === 'unit') hasUnit = true;
      if (isPhraseWord(word)) {
        if (!hasNumber && !hasPhrase) phraseFirst = true;
        hasPhrase = true;
--- 
-2.47.3
+@@ -146,6 +149,9 @@ export function bindSegment(
+       !(t.kind === 'word' && FILLER_WORDS.has(t.text.normalize('NFC').toLowerCase())),
+   );
+   if (phraseTokens.length === 0) return null;
++  // A long unitless phrase around a number is often ordinary speech, not an item.
++  // Keep short unitless shop requests for the review step.
++  if (unitIdx < 0 && phraseTokens.length > 4) return null;
 
+   const first = phraseTokens[0]!;
+   const last = phraseTokens[phraseTokens.length - 1]!;
