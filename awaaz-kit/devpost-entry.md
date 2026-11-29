@@ -37,6 +37,7 @@ Property-based tests found a real storage bug: a finalized bill item could be de
 - Live apps: https://awaazkit.vercel.app/order/ and https://awaazkit.vercel.app/bill/
 - Public source: https://github.com/iamaanahmad/awaaz-kit
 - Public YouTube video: pending Amaan's replacement recording and link check. The prior typed demo was deleted at his request.
+- Video language: add accurate English subtitles for each Hindi or Hinglish request and result. The official rules require English translation of non-English material.
 - Devpost receipt: none verified. Record the platform URL and submission time after entry.
 - Confirm the entrant's sponsor and judge ties before submission.
 

@@ -2,6 +2,8 @@
 
 Record this on the device that runs the app. Keep the public YouTube video under three minutes. Use your natural voice and record the app itself. The [Kiroween rules](https://kiroween.devpost.com/rules) require a working-device demo and a public YouTube link.
 
+Narrate the walkthrough in English. If you speak a Hindi or Hinglish shop request, add accurate English subtitles for the request, transcript, review, and result. The rules require an English translation for non-English video material. Keep the original speech audible so judges can assess the capture.
+
 ## Suggested sequence
 
 1. **0:00–0:15 · Set the problem.** Small shops need a fast way to turn a shopping request into an order or cash memo. Show both app links.
@@ -13,4 +15,4 @@ Record this on the device that runs the app. Keep the public YouTube video under
 
 The typed flows have been checked in the live apps. A model download alone does not prove spoken capture. Show the real microphone input, resulting transcript, and review step without hiding a failed attempt. Only describe voice behavior that the recording proves. If speech fails on the recording device, label the typed fallback and state that voice remains unverified.
 
-Before sharing the video, check that it plays while signed out, stays under three minutes, shows both apps, and matches the public [entry copy](./devpost-entry.md). The [official rules](https://kiroween.devpost.com/rules) bar third-party trademarks and copyrighted music in the video without permission. Keep branded items and music out of the recording. Do not reuse the deleted video link.
+Before sharing the video, check that it plays while signed out, stays under three minutes, shows both apps, includes accurate English translation, and matches the public [entry copy](./devpost-entry.md). The [official rules](https://kiroween.devpost.com/rules) bar third-party trademarks and copyrighted music in the video without permission. Keep branded items and music out of the recording. Do not reuse the deleted video link.
