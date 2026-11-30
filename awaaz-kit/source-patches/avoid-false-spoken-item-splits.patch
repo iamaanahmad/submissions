@@ -124,13 +124,13 @@ index b3f7c04..4839b5d 100644
    const last = phraseTokens[phraseTokens.length - 1]!;
 diff --git a/tests/e2e/voice-lecture.e2e.ts b/tests/e2e/voice-lecture.e2e.ts
 new file mode 100644
-index 0000000..558a0e6
+index 0000000..950f6b3
 --- /dev/null
 +++ b/tests/e2e/voice-lecture.e2e.ts
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,70 @@
 +import { existsSync } from 'node:fs';
 +import { resolve } from 'node:path';
-+import { test, expect, onboardDemoShop, resetDemoShop } from './fixtures';
++import { test, expect, onboardDemoShop, resetDemoShop, BILL_URL } from './fixtures';
 +import {
 +  HAVE_MODEL,
 +  SKIP_REASON,
@@ -174,5 +174,27 @@ index 0000000..558a0e6
 +    await expect(page.getByTestId('parse-summary')).toHaveText(
 +      'No items found yet. Try adding quantity and item name.',
 +    );
++  });
++
++  test('@voice transcribes human speech but drops unsupported bill lines', async ({
++    page,
++    context,
++  }) => {
++    await serveModelLocally(context);
++    await resetDemoShop(page, BILL_URL);
++    await onboardDemoShop(page);
++    await page.getByRole('link', { name: /New Bill/ }).click();
++    await expect(page.getByRole('heading', { name: 'New bill' })).toBeVisible();
++    await downloadVoice(page);
++
++    await page.getByRole('button', { name: 'Start recording' }).click();
++    await expect(page.getByRole('button', { name: 'Stop recording' })).toBeVisible();
++    await page.waitForTimeout(9_000);
++    await page.getByRole('button', { name: 'Stop recording' }).click();
++
++    const billText = page.getByLabel('Bill text');
++    await expect(billText).not.toHaveValue('', { timeout: 90_000 });
++    expect((await billText.inputValue()).toLowerCase()).toContain('libreoffice');
++    await expect(page.getByTestId('parse-summary')).toHaveText('0 lines found.');
 +  });
 +});

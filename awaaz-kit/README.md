@@ -18,7 +18,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 
 ## Apply the parser fix to the app source
 
-The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero lines in both local app flows. Six new checks name every false line from the two live reviews. All 23 focused tests across the order, bill, and speech parser files pass. The full workspace type check passes. A new browser check fed the recorded human lecture clip through the patched Order app's microphone and model. It transcribed the clip and showed no items. The patch applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
+The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero lines in both local app flows. Six new checks name every false line from the two live reviews. All 23 focused tests across the order, bill, and speech parser files pass. The full workspace type check passes. Browser checks fed the recorded human lecture clip through each patched app's microphone and speech model. Both apps transcribed the clip and showed zero item or bill lines. The patch applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
 
 ```sh
 git switch main
