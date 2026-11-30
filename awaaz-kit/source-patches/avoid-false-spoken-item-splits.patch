@@ -122,3 +122,57 @@ index b3f7c04..4839b5d 100644
  
    const first = phraseTokens[0]!;
    const last = phraseTokens[phraseTokens.length - 1]!;
+diff --git a/tests/e2e/voice-lecture.e2e.ts b/tests/e2e/voice-lecture.e2e.ts
+new file mode 100644
+index 0000000..558a0e6
+--- /dev/null
++++ b/tests/e2e/voice-lecture.e2e.ts
+@@ -0,0 +1,48 @@
++import { existsSync } from 'node:fs';
++import { resolve } from 'node:path';
++import { test, expect, onboardDemoShop, resetDemoShop } from './fixtures';
++import {
++  HAVE_MODEL,
++  SKIP_REASON,
++  downloadVoice,
++  micFrom,
++  openCapture,
++  serveModelLocally,
++  speak,
++} from './voice-helpers';
++
++// MUCS-Hinglish test row 0 is a human lecture about presentation software.
++// Fetch it with `node scripts/fetch-voice-benchmark.mjs --clips 1` before this test.
++const microphone = micFrom('../../../.voice-bench/clips/mucs-000.wav');
++test.use({
++  launchOptions: {
++    ...microphone.launchOptions,
++    executablePath: process.env.CHROME_BIN,
++  },
++});
++
++test.describe('Recorded lecture does not become an order', () => {
++  test.skip(!HAVE_MODEL, SKIP_REASON);
++  test.skip(
++    !existsSync(resolve('.voice-bench/clips/mucs-000.wav')),
++    'Human lecture clip missing: fetch the first benchmark clip.',
++  );
++  test.setTimeout(240_000);
++
++  test('@voice transcribes human speech but drops unsupported order items', async ({
++    page,
++    context,
++  }) => {
++    await serveModelLocally(context);
++    await resetDemoShop(page);
++    await onboardDemoShop(page);
++    await openCapture(page);
++    await downloadVoice(page);
++
++    const heard = await speak(page, 9);
++    expect(heard).toContain('libreoffice');
++    await expect(page.getByTestId('parse-summary')).toHaveText(
++      'No items found yet. Try adding quantity and item name.',
++    );
++  });
++});
