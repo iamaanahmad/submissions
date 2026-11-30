@@ -1,3 +1,63 @@
+diff --git a/packages/domain-billing/src/bill-draft.test.ts b/packages/domain-billing/src/bill-draft.test.ts
+index 8ede08d..0c8f05b 100644
+--- a/packages/domain-billing/src/bill-draft.test.ts
++++ b/packages/domain-billing/src/bill-draft.test.ts
+@@ -38,6 +38,13 @@ function ctx(index: CatalogIndex = catalog): WorkflowContext<CatalogIndex> {
+ }
+ 
+ const adapter = new BillingWorkflowAdapter();
++const lectureTranscript =
++  'libreoffice impress में एक प्रस्तुति document बनाना और बुनियादी formatting के इस spoken tutorial में आपका स्वागत है';
++const falseLectureLines = [
++  'libreoffice impress में',
++  'प्रस्तुति document बनाना',
++  'बुनियादी formatting के इस spoken tutorial में आपका स्वागत है',
++];
+ 
+ /** Marks every field confirmed, as the user would on the Review screen. */
+ function confirmAll(d: BillDraft): BillDraft {
+@@ -53,6 +60,11 @@ function confirmAll(d: BillDraft): BillDraft {
+ }
+ 
+ describe('BillingWorkflowAdapter', () => {
++  it.each(falseLectureLines)('drops the unsupported lecture line "%s"', (falseLine) => {
++    const draft = adapter.parse(lectureTranscript, ctx());
++    expect(draft.lines.map((line) => line.spokenName)).not.toContain(falseLine);
++    expect(draft.lines).toHaveLength(0);
++  });
+   it('snapshots catalog price on matched lines and passes the schema', () => {
+     const d = adapter.parse('2 kg atta aur 1 kg chawal', ctx());
+     expect(d.lines).toHaveLength(2);
+diff --git a/packages/domain-order/src/order-draft.test.ts b/packages/domain-order/src/order-draft.test.ts
+index 9860ea6..7212f9f 100644
+--- a/packages/domain-order/src/order-draft.test.ts
++++ b/packages/domain-order/src/order-draft.test.ts
+@@ -38,6 +38,13 @@ function ctx(index: CatalogIndex = catalog): WorkflowContext<CatalogIndex> {
+ }
+ 
+ const adapter = new OrderWorkflowAdapter();
++const lectureTranscript =
++  'libreoffice impress में एक प्रस्तुति document बनाना और बुनियादी formatting के इस spoken tutorial में आपका स्वागत है';
++const falseLectureLines = [
++  'libreoffice impress में',
++  'प्रस्तुति document बनाना',
++  'बुनियादी formatting के इस spoken tutorial में आपका स्वागत है',
++];
+ 
+ function confirmAll(d: OrderDraft): OrderDraft {
+   return {
+@@ -52,6 +59,11 @@ function confirmAll(d: OrderDraft): OrderDraft {
+ }
+ 
+ describe('OrderWorkflowAdapter', () => {
++  it.each(falseLectureLines)('drops the unsupported lecture item "%s"', (falseLine) => {
++    const draft = adapter.parse(lectureTranscript, ctx());
++    expect(draft.lines.map((line) => line.spokenName)).not.toContain(falseLine);
++    expect(draft.lines).toHaveLength(0);
++  });
+   it('snapshots catalog price on matched lines and passes the schema', () => {
+     const d = adapter.parse('2 kg atta aur 1 kg chawal', ctx());
+     expect(d.lines).toHaveLength(2);
 diff --git a/packages/intent-engine/src/segment.speech.test.ts b/packages/intent-engine/src/segment.speech.test.ts
 index a71fc67..45ec785 100644
 --- a/packages/intent-engine/src/segment.speech.test.ts
@@ -41,11 +101,11 @@ index b3f7c04..4839b5d 100644
    };
 @@ -98,10 +100,11 @@ export function segmentTokens(tokens: readonly NormalizedToken[]): NormalizedTok
      const quantity = token.kind === 'number' && !(prevWord !== null && GIVE_VERBS.has(prevWord));
-
+ 
      if (quantity && hasNumber && hasPhrase && !phraseFirst) flush();
 -    else if (isPhraseWord(word) && hasNumber && phraseFirst) flush();
 +    else if (isPhraseWord(word) && hasNumber && hasUnit && phraseFirst) flush();
-
+ 
      current.push(token);
      if (quantity) hasNumber = true;
 +    if (token.kind === 'unit') hasUnit = true;
@@ -59,6 +119,6 @@ index b3f7c04..4839b5d 100644
 +  // A long unitless phrase around a number is often ordinary speech, not an item.
 +  // Keep short unitless shop requests for the review step.
 +  if (unitIdx < 0 && phraseTokens.length > 4) return null;
-
+ 
    const first = phraseTokens[0]!;
    const last = phraseTokens[phraseTokens.length - 1]!;

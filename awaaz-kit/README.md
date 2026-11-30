@@ -8,7 +8,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 - [Judge walkthrough with labelled speech evidence](./judge-walkthrough.md)
 - [Project description and Kiro write-up](./devpost-entry.md)
 - [Checked speech-model feasibility probe](./voice-model-probe/README.md)
-- [Tested parser follow-up patch](./source-patches/avoid-false-spoken-item-splits.patch) (reduces false item splitting; original app source and live apps are not updated yet)
+- [Tested parser follow-up patch](./source-patches/avoid-false-spoken-item-splits.patch) (drops the saved lecture's false lines in both flows; live apps are not updated yet)
 - [Bill app synthetic-audio check](./evidence/bill-synthetic-audio-20261127.png) (desktop fake microphone; no human speech)
 - [Order app recorded-speech check](./evidence/order-lecture-audio-20261127.png) (human Hinglish lecture clip; three false order items)
 - [Bill app recorded-speech check](./evidence/bill-lecture-audio-20261127.png) (same clip; three false bill lines)
@@ -17,14 +17,14 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 
 ## Apply the parser fix to the app source
 
-The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero candidate lines in a local parser check; 24 focused tests pass. It applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
+The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero lines in both local app flows. Six new checks name every false line from the two live reviews. All 23 focused tests across the order, bill, and speech parser files pass. The full workspace type check passes. The patch applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
 
 ```sh
 git switch main
 curl -fL https://raw.githubusercontent.com/iamaanahmad/submissions/submission/awaaz-kit/awaaz-kit/source-patches/avoid-false-spoken-item-splits.patch -o /tmp/awaaz-spoken-items.patch
 git apply --check /tmp/awaaz-spoken-items.patch
 git apply /tmp/awaaz-spoken-items.patch
-corepack pnpm exec vitest run packages/intent-engine/src/segment.speech.test.ts
+corepack pnpm exec vitest run packages/domain-order/src/order-draft.test.ts packages/domain-billing/src/bill-draft.test.ts packages/intent-engine/src/segment.speech.test.ts
 ```
 
 Run these commands inside the Awaaz Kit app repository. Review the change before deploying it. The original repository still needs owner write access for the agent to publish the fix there.
