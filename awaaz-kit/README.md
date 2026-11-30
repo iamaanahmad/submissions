@@ -13,6 +13,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 - [Order app recorded-speech check](./evidence/order-lecture-audio-20261127.png) (human Hinglish lecture clip; three false order items)
 - [Bill app recorded-speech check](./evidence/bill-lecture-audio-20261127.png) (same clip; three false bill lines)
 - [Exact false lines from both live review screens](./evidence/lecture-false-lines-20261129.md) (transcript replay; not a new audio check)
+- [November 30 repeat of the 20-clip speech check](./evidence/voice-benchmark-mucs-20261130.json) (25.4% word error rate, unchanged)
 - [Kiroween 2026 rules](https://kiroween.devpost.com/rules)
 
 ## Apply the parser fix to the app source
@@ -47,5 +48,7 @@ The typed flows work in the live apps. November 27 desktop checks fed one synthe
 | One recorded human Hinglish lecture clip through a desktop fake microphone | Transcript produced; three false items | Transcript produced; three false lines | The lecture was unrelated to shopping. Neither draft was saved. |
 
 The [model benchmark](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/model-benchmark.md) measured 25.4% word error rate on 20 Hindi-English lecture clips. It does not measure shop-request accuracy. Amaan's replacement video will show the result on his recording device. Until then, the public demo and a verified contest entry remain pending.
+
+On November 30, I reran the same 20 recorded lecture clips with the same Shruti model and word-scoring method. The new word error rate was **25.4%**, equal to the old **25.4%**. All 20 transcripts and per-clip scores matched the earlier run. This is expected because the local false-item parser patch does not change speech recognition. The patch still needs a live deploy and a full audio replay through both apps before its effect on printed lines is proved.
 
 This folder is the entry-copy package. The application source lives in the linked Awaaz Kit repository. No Devpost submission receipt is claimed here.
