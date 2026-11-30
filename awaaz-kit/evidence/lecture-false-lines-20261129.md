@@ -4,6 +4,8 @@ On November 29, 2026, I entered the transcript from the November 27 recorded hum
 
 Transcript: `libreoffice impress में एक प्रस्तुति document बनाना और बुनियादी formatting के इस spoken tutorial में आपका स्वागत है`
 
+The recording is `dianavdavidson/MUCS-Hinglish`, test split, row 0. The [app source](https://github.com/iamaanahmad/awaaz-kit) has a fetch script. Run `node scripts/fetch-voice-benchmark.mjs --clips 1` at its root to download `.voice-bench/clips/mucs-000.wav`. Play that file through a desktop fake microphone to repeat the audio check. The clip stays outside Git because it contains a human speaker.
+
 The lecture is about presentation software. It contains no shop item with a spoken quantity. Each row below should have been dropped.
 
 | Line | Order Awaaz false item | Bill Awaaz false line | Quantity shown |
