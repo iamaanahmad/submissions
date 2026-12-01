@@ -12,13 +12,15 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 - [Bill app synthetic-audio check](./evidence/bill-synthetic-audio-20261127.png) (desktop fake microphone; no human speech)
 - [Order app recorded-speech check](./evidence/order-lecture-audio-20261127.png) (human Hinglish lecture clip; three false order items)
 - [Bill app recorded-speech check](./evidence/bill-lecture-audio-20261127.png) (same clip; three false bill lines)
+- [Order app patched-audio check](./evidence/awaaz-order-patched-audio-20261201.png) (local build, recorded human lecture, zero items)
+- [Bill app patched-audio check](./evidence/awaaz-bill-patched-audio-20261201.png) (local build, same lecture, zero lines)
 - [Exact false lines from both live review screens](./evidence/lecture-false-lines-20261129.md) (transcript replay; not a new audio check)
 - [November 30 repeat of the 20-clip speech check](./evidence/voice-benchmark-mucs-20261130.json) (25.4% word error rate, unchanged)
 - [Kiroween 2026 rules](https://kiroween.devpost.com/rules)
 
 ## Apply the parser fix to the app source
 
-The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero lines in both local app flows. Six new checks name every false line from the two live reviews. All 23 focused tests across the order, bill, and speech parser files pass. The full workspace type check passes. Browser checks fed the recorded human lecture clip through each patched app's microphone and speech model. Both apps transcribed the clip and showed zero item or bill lines. The patch applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
+The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero lines in both local app flows. Six new checks name every false line from the two live reviews. All 23 focused tests across the order, bill, and speech parser files pass. The full workspace type check passes. On December 1, both browser audio checks passed again. They fed the recorded human lecture through each patched app's fake microphone and real speech model. The captures show zero order items and zero bill lines. Chrome used a phone-sized viewport on a desktop CPU; this does not prove phone hardware. The patch applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
 
 ```sh
 git switch main

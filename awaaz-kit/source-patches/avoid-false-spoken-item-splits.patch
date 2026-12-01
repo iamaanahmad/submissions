@@ -124,10 +124,10 @@ index b3f7c04..4839b5d 100644
    const last = phraseTokens[phraseTokens.length - 1]!;
 diff --git a/tests/e2e/voice-lecture.e2e.ts b/tests/e2e/voice-lecture.e2e.ts
 new file mode 100644
-index 0000000..950f6b3
+index 0000000..604d0d7
 --- /dev/null
 +++ b/tests/e2e/voice-lecture.e2e.ts
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,78 @@
 +import { existsSync } from 'node:fs';
 +import { resolve } from 'node:path';
 +import { test, expect, onboardDemoShop, resetDemoShop, BILL_URL } from './fixtures';
@@ -162,7 +162,7 @@ index 0000000..950f6b3
 +  test('@voice transcribes human speech but drops unsupported order items', async ({
 +    page,
 +    context,
-+  }) => {
++  }, testInfo) => {
 +    await serveModelLocally(context);
 +    await resetDemoShop(page);
 +    await onboardDemoShop(page);
@@ -174,12 +174,16 @@ index 0000000..950f6b3
 +    await expect(page.getByTestId('parse-summary')).toHaveText(
 +      'No items found yet. Try adding quantity and item name.',
 +    );
++    await page.screenshot({
++      path: testInfo.outputPath('order-lecture-patched.png'),
++      fullPage: true,
++    });
 +  });
 +
 +  test('@voice transcribes human speech but drops unsupported bill lines', async ({
 +    page,
 +    context,
-+  }) => {
++  }, testInfo) => {
 +    await serveModelLocally(context);
 +    await resetDemoShop(page, BILL_URL);
 +    await onboardDemoShop(page);
@@ -196,5 +200,9 @@ index 0000000..950f6b3
 +    await expect(billText).not.toHaveValue('', { timeout: 90_000 });
 +    expect((await billText.inputValue()).toLowerCase()).toContain('libreoffice');
 +    await expect(page.getByTestId('parse-summary')).toHaveText('0 lines found.');
++    await page.screenshot({
++      path: testInfo.outputPath('bill-lecture-patched.png'),
++      fullPage: true,
++    });
 +  });
 +});
