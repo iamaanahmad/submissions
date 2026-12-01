@@ -48,9 +48,10 @@ The typed flows work in the live apps. November 27 desktop checks fed one synthe
 | Typed shop requests in the live apps | Checked order flow works | Checked bill flow works | Typing does not prove voice capture. |
 | One synthetic English clip through a desktop fake microphone | Exact transcript; two items found | Exact transcript; two lines found | Synthetic speech does not prove a human shop request. |
 | One recorded human Hinglish lecture clip through a desktop fake microphone | Transcript produced; three false items | Transcript produced; three false lines | The lecture was unrelated to shopping. Neither draft was saved. |
+| The same recorded lecture through the patched local apps on December 1 | Transcript produced; zero order items | Transcript produced; zero bill lines | Desktop fake microphone and phone-sized viewport; the live apps still use the old parser. |
 
 The [model benchmark](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/model-benchmark.md) measured 25.4% word error rate on 20 Hindi-English lecture clips. It does not measure shop-request accuracy. Amaan's replacement video will show the result on his recording device. Until then, the public demo and a verified contest entry remain pending.
 
-On November 30, I reran the same 20 recorded lecture clips with the same Shruti model and word-scoring method. The new word error rate was **25.4%**, equal to the old **25.4%**. All 20 transcripts and per-clip scores matched the earlier run. This is expected because the local false-item parser patch does not change speech recognition. The patch still needs a live deploy and a full audio replay through both apps before its effect on printed lines is proved.
+On November 30, I reran the same 20 recorded lecture clips with the same Shruti model and word-scoring method. The new word error rate was **25.4%**, equal to the old **25.4%**. All 20 transcripts and per-clip scores matched the earlier run. The local parser patch does not change speech recognition. December 1 browser audio checks showed zero draft lines in both patched local apps for one recorded lecture clip. The patch still needs a live deploy and a post-deploy replay through both apps.
 
 This folder is the entry-copy package. The application source lives in the linked Awaaz Kit repository. No Devpost submission receipt is claimed here.
