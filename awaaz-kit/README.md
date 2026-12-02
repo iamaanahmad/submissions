@@ -39,9 +39,9 @@ Run these commands inside the Awaaz Kit app repository. Review the change before
 
 ## Judge walkthrough
 
-1. Open [Order Awaaz](https://awaazkit.vercel.app/order/). If its catalog is empty, select **Load demo shop**. Choose a labelled sample or type a shopping request. Review the matched items and confirm the order.
-2. Open [Bill Awaaz](https://awaazkit.vercel.app/bill/). If its catalog is empty, use **Reset demo** on the About page. Choose a labelled sample or type a bill request. Review the lines and total before saving the cash memo.
-3. Watch the replacement public demo after Amaan records it and its link is checked. Until then, use the two live apps above.
+1. Open the [patched Order Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/). If its catalog is empty, select **Load demo shop**. Choose a labelled sample or type a shopping request. Review the matched items and confirm the order.
+2. Open the [patched Bill Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/). If its catalog is empty, use **Reset demo** on the About page. Choose a labelled sample or type a bill request. Review the lines and total before saving the cash memo.
+3. Watch the replacement public demo after Amaan records it and its link is checked. Until then, use the two patched apps above. The original apps still use the old parser.
 4. Inspect the [Kiro specification](https://github.com/iamaanahmad/awaaz-kit/tree/main/.kiro/specs/awaaz-kit), [steering and hooks](https://github.com/iamaanahmad/awaaz-kit/tree/main/.kiro), and [development journal](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/kiro-journal.md) to see how the two apps were built and checked.
 
 The typed flows work in the live apps. November 27 desktop checks fed one synthetic English clip through each live app's microphone path. Order Awaaz transcribed it and found two items. Bill Awaaz transcribed it and found two lines. A separate live-browser check played one recorded human Hinglish lecture clip through Order Awaaz's microphone path. It produced a transcript, but the order parser also found three items in the unrelated lecture. Bill Awaaz also transcribed the same clip and found three false bill lines. These are false matches, not valid shop requests. Real human shop speech, Hindi or Hinglish shop accuracy, and phone performance remain unverified.
