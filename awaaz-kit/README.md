@@ -2,6 +2,8 @@
 
 Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazkit.vercel.app/order/) builds checked orders. [Bill Awaaz](https://awaazkit.vercel.app/bill/) builds checked cash memos. The checked judge path uses typed requests. Human shop speech and phone microphone performance remain unverified.
 
+**Patched build, December 2, 2026:** [Order Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/) and [Bill Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/) use the checked parser fix. This desktop build does not prove human shop speech or phone performance. The original live apps above still use the old parser.
+
 - [Project source, license, and Kiro files](https://github.com/iamaanahmad/awaaz-kit)
 - Public demo: pending Amaan's replacement recording and link check.
 - [Replacement demo recording guide](./demo-recording-guide.md)
