@@ -2,10 +2,16 @@
 
 Awaaz Kit is a two-app starter kit for small shops. Start with the [patched Order Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/) and [patched Bill Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/). They build checked orders and cash memos from typed requests. Human shop speech and phone microphone performance remain unverified.
 
+## Open entry gates
+
+1. Give this project's GitHub connection write access to `iamaanahmad/awaaz-kit`. That lets the checked patch reach the original apps.
+2. Record and share Amaan's replacement public demo. Show the real app and add English subtitles for Hindi or Hinglish speech.
+3. Sign in to Devpost, clear its human check, and confirm entrant eligibility. That opens the Kiroween form.
+4. Submit the complete entry and save its Devpost receipt. No receipt is verified yet.
+
 **Patched build, December 2, 2026:** These public apps use the checked parser fix. The [original order](https://awaazkit.vercel.app/order/) and [original bill](https://awaazkit.vercel.app/bill/) apps still use the old parser. The desktop replay does not prove human shop speech or phone performance.
 
 - [Project source, license, and Kiro files](https://github.com/iamaanahmad/awaaz-kit)
-- Public demo: pending Amaan's replacement recording and link check.
 - [Replacement demo recording guide](./demo-recording-guide.md)
 - [Judge walkthrough with labelled speech evidence](./judge-walkthrough.md)
 - [Project description and Kiro write-up](./devpost-entry.md)
@@ -35,13 +41,13 @@ git apply /tmp/awaaz-spoken-items.patch
 corepack pnpm exec vitest run packages/domain-order/src/order-draft.test.ts packages/domain-billing/src/bill-draft.test.ts packages/intent-engine/src/segment.speech.test.ts
 ```
 
-Run these commands inside the Awaaz Kit app repository. Review the change before deploying it. The original repository still needs owner write access for the agent to publish the fix there.
+Run these commands inside the Awaaz Kit app repository. Review the change before deploying it.
 
 ## Judge walkthrough
 
 1. Open the [patched Order Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/). If its catalog is empty, select **Load demo shop**. Choose a labelled sample or type a shopping request. Review the matched items and confirm the order.
 2. Open the [patched Bill Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/). If its catalog is empty, use **Reset demo** on the About page. Choose a labelled sample or type a bill request. Review the lines and total before saving the cash memo.
-3. Watch the replacement public demo after Amaan records it and its link is checked. Until then, use the two patched apps above. The original apps still use the old parser.
+3. Use the two patched apps above for the current judge path. The original apps still use the old parser.
 4. Inspect the [Kiro specification](https://github.com/iamaanahmad/awaaz-kit/tree/main/.kiro/specs/awaaz-kit), [steering and hooks](https://github.com/iamaanahmad/awaaz-kit/tree/main/.kiro), and [development journal](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/kiro-journal.md) to see how the two apps were built and checked.
 
 The typed flows work in the live apps. November 27 desktop checks fed one synthetic English clip through each live app's microphone path. Order Awaaz transcribed it and found two items. Bill Awaaz transcribed it and found two lines. A separate live-browser check played one recorded human Hinglish lecture clip through Order Awaaz's microphone path. It produced a transcript, but the order parser also found three items in the unrelated lecture. Bill Awaaz also transcribed the same clip and found three false bill lines. These are false matches, not valid shop requests. Real human shop speech, Hindi or Hinglish shop accuracy, and phone performance remain unverified.
@@ -56,6 +62,6 @@ The typed flows work in the live apps. November 27 desktop checks fed one synthe
 | The same recorded lecture through the patched local apps on December 1 | Transcript produced; zero order items | Transcript produced; zero bill lines | Desktop fake microphone and phone-sized viewport; the live apps still use the old parser. |
 | The same recorded lecture through the public patched build on December 2 | Transcript produced; zero order items | Transcript produced; zero bill lines | Desktop fake microphone and phone-sized viewport; the original live apps still use the old parser. |
 
-The [November 25 model benchmark](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/model-benchmark.md) and [November 30 repeat](./evidence/voice-benchmark-mucs-20261130.json) each measured **25.4% word error rate** on the same 20 Hindi-English lecture clips. All 20 transcripts and per-clip scores matched. The parser patch does not change speech recognition. This benchmark does not measure shop-request accuracy. December 2 browser checks showed zero draft lines in both public patched apps for one recorded lecture clip. The original live apps still need the patch. Amaan's replacement video will show the result on his recording device. The video and a verified contest entry remain pending.
+The [November 25 model benchmark](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/model-benchmark.md) and [November 30 repeat](./evidence/voice-benchmark-mucs-20261130.json) each measured **25.4% word error rate** on the same 20 Hindi-English lecture clips. All 20 transcripts and per-clip scores matched. The parser patch does not change speech recognition. This benchmark does not measure shop-request accuracy. December 2 browser checks showed zero draft lines in both public patched apps for one recorded lecture clip. The original live apps still need the patch.
 
-This folder is the entry-copy package. The application source lives in the linked Awaaz Kit repository. No Devpost submission receipt is claimed here.
+This folder is the entry-copy package. The application source lives in the linked Awaaz Kit repository.
