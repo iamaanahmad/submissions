@@ -10,6 +10,8 @@ Both apps accept typed Hindi, Hinglish, and English requests. Labelled sample ph
 
 The shared packages handle language normalization, intent extraction, catalog matching, review gates, local storage, and sync. The two apps live in `apps/order-awaaz` and `apps/bill-awaaz`. A small appointment adapter in `examples/appointment-workflow` shows how a third workflow can reuse the engine without changing its packages. It is an example, not a third submitted app.
 
+The [original app repository](https://github.com/iamaanahmad/awaaz-kit) has the two app folders, shared engine, license, and Kiro files. It does not yet contain the December 2 parser fix. The [public patch](https://github.com/iamaanahmad/submissions/blob/submission/awaaz-kit/awaaz-kit/source-patches/avoid-false-spoken-item-splits.patch) shows that exact change, which is running in the patched app links below. The [deployment steps](https://github.com/iamaanahmad/submissions/blob/submission/awaaz-kit/awaaz-kit/deploy-original-app.md) explain how to apply it to the original repository.
+
 ## Judge path
 
 1. Open the [patched Order Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/). If the catalog is empty, select **Load demo shop**. Choose a labelled sample. Review the matched products and quantities before confirming the order.
