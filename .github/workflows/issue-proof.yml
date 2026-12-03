@@ -1,0 +1,25 @@
+name: Issue Proof
+
+on:
+  push:
+    branches: ['submission/issue-proof']
+    paths: ['issue-proof/**', '.github/workflows/issue-proof.yml']
+  pull_request:
+    paths: ['issue-proof/**', '.github/workflows/issue-proof.yml']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: issue-proof
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+          cache: npm
+          cache-dependency-path: issue-proof/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run demo:local
