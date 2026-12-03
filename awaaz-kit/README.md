@@ -1,8 +1,8 @@
 # Awaaz Kit · Kiroween entry package
 
-Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazkit.vercel.app/order/) builds checked orders. [Bill Awaaz](https://awaazkit.vercel.app/bill/) builds checked cash memos. The checked judge path uses typed requests. Human shop speech and phone microphone performance remain unverified.
+Awaaz Kit is a two-app starter kit for small shops. Start with the [patched Order Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/) and [patched Bill Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/). They build checked orders and cash memos from typed requests. Human shop speech and phone microphone performance remain unverified.
 
-**Patched build, December 2, 2026:** [Order Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/) and [Bill Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/) use the checked parser fix. This desktop build does not prove human shop speech or phone performance. The original live apps above still use the old parser.
+**Patched build, December 2, 2026:** These public apps use the checked parser fix. The [original order](https://awaazkit.vercel.app/order/) and [original bill](https://awaazkit.vercel.app/bill/) apps still use the old parser. The desktop replay does not prove human shop speech or phone performance.
 
 - [Project source, license, and Kiro files](https://github.com/iamaanahmad/awaaz-kit)
 - Public demo: pending Amaan's replacement recording and link check.
@@ -10,7 +10,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 - [Judge walkthrough with labelled speech evidence](./judge-walkthrough.md)
 - [Project description and Kiro write-up](./devpost-entry.md)
 - [Checked speech-model feasibility probe](./voice-model-probe/README.md)
-- [Tested parser follow-up patch](./source-patches/avoid-false-spoken-item-splits.patch) (drops the saved lecture's false lines in both flows; live apps are not updated yet)
+- [Tested parser follow-up patch](./source-patches/avoid-false-spoken-item-splits.patch) (drops the saved lecture's false lines in the patched build; original apps are not updated yet)
 - [Steps for Amaan to move the fix into the original app](./deploy-original-app.md)
 - [Bill app synthetic-audio check](./evidence/bill-synthetic-audio-20261127.png) (desktop fake microphone; no human speech)
 - [Order app recorded-speech check](./evidence/order-lecture-audio-20261127.png) (human Hinglish lecture clip; three false order items)
@@ -25,7 +25,7 @@ Awaaz Kit is a two-app starter kit for small shops. [Order Awaaz](https://awaazk
 
 ## Apply the parser fix to the app source
 
-The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero lines in both local app flows. Six new checks name every false line from the two live reviews. All 23 focused tests across the order, bill, and speech parser files pass. The full workspace type check passes. On December 1, both browser audio checks passed again. They fed the recorded human lecture through each patched app's fake microphone and real speech model. The captures show zero order items and zero bill lines. A separate patched browser test passed a synthetic English shop order through the real model, found two items, and repeated the order offline. Chrome used a phone-sized viewport on a desktop CPU; this does not prove human shop speech or phone hardware. The patch applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match, and the deployed apps do not contain it yet.
+The public patch reduces false item splitting when unrelated speech contains a number but no unit. It also drops long unitless phrases from candidate items. The saved lecture transcript now produces zero lines in both local app flows. Six new checks name every false line from the two live reviews. All 23 focused tests across the order, bill, and speech parser files pass. The full workspace type check passes. On December 1, both browser audio checks passed again. They fed the recorded human lecture through each patched app's fake microphone and real speech model. The captures show zero order items and zero bill lines. A separate patched browser test passed a synthetic English shop order through the real model, found two items, and repeated the order offline. Chrome used a phone-sized viewport on a desktop CPU; this does not prove human shop speech or phone hardware. The patch applies to the current `main` branch of [Awaaz Kit's app source](https://github.com/iamaanahmad/awaaz-kit). It does not fix every false catalog match. The patched public apps use the fix; the original apps do not.
 
 ```sh
 git switch main
