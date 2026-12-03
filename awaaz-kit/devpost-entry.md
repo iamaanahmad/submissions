@@ -36,8 +36,8 @@ Property-based tests found a real storage bug: a finalized bill item could be de
 
 ## Links and final checks
 
-- Live apps: https://awaazkit.vercel.app/order/ and https://awaazkit.vercel.app/bill/
-- Patched apps with the December 2 speech fix: https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/ and https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/
+- Checked apps with the December 2 speech fix: https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/order/ and https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/
+- Original apps, which still use the old parser: https://awaazkit.vercel.app/order/ and https://awaazkit.vercel.app/bill/
 - Public source: https://github.com/iamaanahmad/awaaz-kit
 - Public YouTube video: pending Amaan's replacement recording and link check.
 - Video language: add accurate English subtitles for each Hindi or Hinglish request and result. The official rules require English translation of non-English material.
