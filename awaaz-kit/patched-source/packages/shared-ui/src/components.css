@@ -1,0 +1,1117 @@
+/* Shared component styling. Everything reads the tokens in tokens.css, so Haunted and Classic
+   (and the Order/Bill accents) come for free. Statuses always pair an icon with text.
+
+   Concept: a lantern-lit shop counter that listens, writes things down, and never guesses.
+   Signature moments: the ghost (empty states, onboarding, Bill mark), the pumpkin (Order mark),
+   and the mic as the one lit lantern on the capture screen. Depth comes from surface levels and
+   type, not glow. */
+
+/* ---------- Native controls (base layer, so a screen can still override on purpose) ---------- */
+@layer base {
+  input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='file'], [type='range']),
+  select,
+  textarea {
+    box-sizing: border-box;
+    min-height: var(--control-h);
+    padding: 0 var(--space-3);
+    border: var(--control-border) solid var(--ui-color-border);
+    border-radius: var(--radius);
+    background-color: var(--ui-color-field);
+    color: var(--ui-color-ink);
+    font: inherit;
+    line-height: 1.4;
+    transition:
+      border-color var(--motion-fast) var(--ease-standard),
+      background-color var(--motion-fast) var(--ease-standard);
+  }
+  textarea {
+    padding-block: var(--space-3);
+    resize: vertical;
+  }
+  select {
+    appearance: none;
+    padding-right: calc(var(--space-3) + 1.5rem);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--ui-color-muted) 50%),
+      linear-gradient(135deg, var(--ui-color-muted) 50%, transparent 50%);
+    background-position:
+      calc(100% - 1.15rem) 50%,
+      calc(100% - 0.8rem) 50%;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ui-color-muted);
+    opacity: 1;
+  }
+  input:hover:not(:disabled, [type='checkbox'], [type='radio']),
+  select:hover:not(:disabled),
+  textarea:hover:not(:disabled) {
+    border-color: var(--ui-color-ink);
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--ui-color-accent-text);
+  }
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+    color: var(--ui-color-muted);
+    background-color: var(--ui-color-raised);
+    border-style: dashed;
+  }
+  [aria-invalid='true']:is(input, select, textarea) {
+    border-color: var(--ui-color-danger);
+    border-width: 2px;
+  }
+
+  /* One checkbox/radio convention: 22px box, accent fill and drawn mark when checked. */
+  input[type='checkbox'],
+  input[type='radio'] {
+    appearance: none;
+    flex: none;
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 2px solid var(--ui-color-border);
+    border-radius: 6px;
+    background: var(--ui-color-field) center / 16px 16px no-repeat;
+    cursor: pointer;
+    transition:
+      background-color var(--motion-instant) var(--ease-standard),
+      border-color var(--motion-instant) var(--ease-standard);
+  }
+  input[type='radio'] {
+    border-radius: 50%;
+  }
+  input[type='checkbox']:hover:not(:disabled),
+  input[type='radio']:hover:not(:disabled) {
+    border-color: var(--ui-color-ink);
+  }
+  input[type='checkbox']:checked {
+    background-color: var(--ui-color-accent);
+    background-image: var(--ui-check-mark);
+    border-color: var(--ui-color-accent-text);
+  }
+  input[type='checkbox']:indeterminate {
+    background-color: var(--ui-color-accent);
+    background-image: var(--ui-dash-mark);
+    border-color: var(--ui-color-accent-text);
+  }
+  input[type='radio']:checked {
+    border-color: var(--ui-color-accent-text);
+    background-image: radial-gradient(
+      circle,
+      var(--ui-color-accent) 0 42%,
+      var(--ui-color-field) 46%
+    );
+    background-size: 100% 100%;
+  }
+  input[type='checkbox']:disabled,
+  input[type='radio']:disabled {
+    cursor: not-allowed;
+    border-style: dashed;
+    background-color: var(--ui-color-raised);
+  }
+}
+
+/* Label row for a checkbox or radio: the whole 44px row is the target. */
+.ak-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-h);
+  cursor: pointer;
+  font-weight: 600;
+}
+.ak-check:has(input:disabled) {
+  cursor: not-allowed;
+  color: var(--ui-color-muted);
+}
+
+/* ---------- Buttons ---------- */
+/* One system: 44px (56px large) height, one padding, one radius, one border width.
+   Hierarchy: primary = accent fill (one per screen), secondary = outline, link = text. */
+.ak-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--control-h);
+  min-width: var(--size-touch);
+  padding: 0 var(--control-px);
+  border: var(--control-border) solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: var(--control-font-weight);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--ui-color-ink);
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-instant) var(--ease-standard);
+}
+.ak-btn:not(:disabled, [aria-disabled='true']):active {
+  transform: scale(0.98);
+}
+.ak-btn-primary {
+  background: var(--ui-color-accent);
+  color: var(--ui-color-accent-contrast);
+  border-color: var(--ui-color-accent-text);
+}
+.ak-btn-primary:not(:disabled, [aria-disabled='true']):hover {
+  background: color-mix(in srgb, var(--ui-color-accent) 88%, var(--ui-color-ink));
+}
+.ak-btn-secondary {
+  background: transparent;
+  border-color: var(--ui-color-border);
+  color: var(--ui-color-ink);
+}
+.ak-btn-secondary:not(:disabled, [aria-disabled='true']):hover {
+  background: var(--ui-color-raised);
+  border-color: var(--ui-color-ink);
+}
+.ak-btn-danger {
+  background: var(--ui-color-danger);
+  color: var(--ui-color-danger-contrast);
+  border-color: var(--ui-color-danger);
+}
+.ak-btn-danger:not(:disabled, [aria-disabled='true']):hover {
+  background: color-mix(in srgb, var(--ui-color-danger) 88%, var(--ui-color-ink));
+}
+.ak-btn-link {
+  min-width: 0;
+  padding-inline: var(--space-2);
+  color: var(--ui-color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ak-btn-link:not(:disabled):hover {
+  text-decoration-thickness: 2px;
+}
+.ak-btn-sm {
+  padding-inline: var(--space-3);
+  font-size: 0.9375rem;
+}
+.ak-btn-lg {
+  min-height: var(--control-h-lg);
+  padding-inline: var(--space-5);
+  font-size: 1.125rem;
+}
+.ak-btn-block {
+  width: 100%;
+}
+/* Disabled never looks enabled: no fill, dashed edge, muted label. */
+.ak-btn:disabled,
+.ak-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  background: var(--ui-color-raised);
+  border-color: var(--ui-color-border-soft);
+  border-style: dashed;
+  color: var(--ui-color-muted);
+  transform: none;
+}
+/* Loading: keep the label, add a small spinner, block repeat presses. */
+.ak-btn[aria-busy='true'] {
+  cursor: progress;
+}
+.ak-btn[aria-busy='true']::after {
+  content: '';
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ak-spin 0.8s linear infinite;
+}
+
+/* ---------- Cards, panels, fields ---------- */
+/* Cards are for independent groups. Depth is the surface step, not a shadow. */
+.ak-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+  padding: var(--space-4);
+  border: var(--control-border) solid var(--ui-color-border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--ui-color-card);
+}
+.ak-card > h1,
+.ak-card > h2,
+.ak-card > h3 {
+  margin: 0;
+}
+.ak-card-raised {
+  background: var(--ui-color-raised);
+}
+.ak-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: center;
+  text-align: center;
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--ui-color-raised);
+  border: var(--control-border) solid var(--ui-color-border-soft);
+}
+.ak-hero h1 {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.ak-lede {
+  margin: 0;
+  color: var(--ui-color-muted);
+  max-width: 34rem;
+}
+/* Normal-case, so it reads as a line of copy and not as a decorative tag. */
+.ak-eyebrow {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ui-color-accent-text);
+  font-weight: 700;
+}
+
+.ak-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+.ak-input,
+.ak-textarea,
+.ak-select {
+  width: 100%;
+}
+.ak-textarea {
+  min-height: 6rem;
+}
+.ak-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.ak-field-error {
+  margin: var(--space-1) 0 0;
+  color: var(--ui-color-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ak-help {
+  margin: 0;
+  color: var(--ui-color-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Onboarding ---------- */
+.onboarding {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.onboarding h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.onboarding form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.onboarding p {
+  margin: 0;
+}
+
+/* ---------- Model status ---------- */
+.model-status-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--control-border) dashed var(--ui-color-border);
+  border-radius: var(--radius-lg);
+  background: transparent;
+}
+.model-status-card p {
+  margin: 0;
+}
+.ak-model-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+.ak-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ak-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.ak-progress progress {
+  flex: 1;
+  height: 12px;
+  accent-color: var(--ui-color-accent);
+}
+
+/* ---------- Banners ---------- */
+.storage-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--page-pad);
+  border-bottom: 2px solid var(--ui-color-warning);
+  background: var(--ui-color-raised);
+  color: var(--ui-color-ink);
+}
+.storage-banner[data-issue='quota-exceeded'],
+.storage-banner[data-issue='open-error'] {
+  border-bottom-color: var(--ui-color-danger);
+}
+.storage-banner .ak-banner-icon {
+  color: var(--ui-color-warning);
+  font-size: 1.25rem;
+}
+.storage-banner .ak-banner-text {
+  flex: 1 1 14rem;
+}
+
+/* ---------- Status pills (each carries text; the dot is never the only cue) ---------- */
+.ak-pill,
+.sync-badge,
+.online-indicator {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: var(--control-border) solid var(--ui-color-border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--ui-color-card);
+  color: var(--ui-color-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.sync-badge {
+  padding-right: var(--space-1);
+}
+.sync-badge > [role='status'] {
+  padding-left: var(--space-1);
+}
+.sync-badge[data-state='failed'],
+.sync-badge[data-state='conflict'] {
+  border-color: var(--ui-color-danger);
+}
+.sync-badge[data-state='synced'] {
+  border-color: var(--ui-color-success);
+}
+.online-indicator[data-online='true'] > span:first-child {
+  color: var(--ui-color-success);
+}
+.online-indicator[data-online='false'] {
+  border-color: var(--ui-color-warning);
+}
+
+/* ---------- Mic: the one lit lantern on the capture screen ---------- */
+.ak-mic-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+.ak-mic {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 128px;
+  height: 128px;
+  min-width: 128px;
+  min-height: 128px;
+  padding: 0;
+  border: 2px solid var(--ui-color-accent-text);
+  border-radius: 50%;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  background: var(--ui-color-accent);
+  color: var(--ui-color-accent-contrast);
+  /* A quiet surface ring that separates the lantern from the page. Not a glow. */
+  box-shadow: 0 0 0 8px var(--ui-color-card);
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-instant) var(--ease-standard);
+}
+.ak-mic:not(:disabled):hover {
+  background: color-mix(in srgb, var(--ui-color-accent) 88%, var(--ui-color-ink));
+}
+.ak-mic:not(:disabled):active {
+  transform: scale(0.97);
+}
+.ak-mic:disabled {
+  cursor: not-allowed;
+  background: var(--ui-color-raised);
+  border-style: dashed;
+  border-color: var(--ui-color-border);
+  color: var(--ui-color-muted);
+}
+.ak-mic[aria-busy='true'] {
+  cursor: progress;
+}
+/* The only ambient motion on the screen, and it means "recording now". */
+.ak-mic-recording {
+  background: var(--ui-color-danger);
+  color: var(--ui-color-danger-contrast);
+  border-color: var(--ui-color-danger);
+  animation: ak-pulse 1.6s var(--ease-standard) infinite;
+}
+.ak-mic-recording:not(:disabled):hover {
+  background: color-mix(in srgb, var(--ui-color-danger) 88%, var(--ui-color-ink));
+}
+.ak-mic-neutral {
+  background: var(--ui-color-card);
+  color: var(--ui-color-ink);
+  border-color: var(--ui-color-border);
+}
+.ak-mic-neutral:not(:disabled):hover {
+  background: var(--ui-color-raised);
+}
+.ak-mic-status {
+  margin: 0;
+  color: var(--ui-color-muted);
+}
+.ak-mic-timer {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ak-mic-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  color: var(--ui-color-danger);
+}
+.ak-mic-error p {
+  margin: 0;
+}
+
+/* ---------- Transcript, chips ---------- */
+.ak-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ak-transcript textarea {
+  width: 100%;
+  min-height: 6rem;
+}
+.ak-chip-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ak-chip-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ui-color-muted);
+}
+.ak-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ak-chip {
+  min-height: var(--control-h);
+  padding: var(--space-2) var(--space-4);
+  border: var(--control-border) solid var(--ui-color-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ui-color-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-instant) var(--ease-standard);
+}
+.ak-chip:hover {
+  border-color: var(--ui-color-accent-text);
+  background: var(--ui-color-raised);
+}
+.ak-chip:active {
+  transform: scale(0.98);
+}
+.ak-chip[aria-pressed='true'] {
+  border-color: var(--ui-color-accent-text);
+  background: var(--ui-color-raised);
+}
+.ak-diff {
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--control-border) solid var(--ui-color-border-soft);
+  border-radius: var(--radius);
+  background: var(--ui-color-field);
+  font-size: 0.9rem;
+}
+.ak-diff dd {
+  margin: 0 0 var(--space-2);
+}
+
+/* ---------- Review, lines, clarification ---------- */
+/* The review panel is the one card that floats: it holds the confirm decision. */
+.ak-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 2px solid var(--ui-color-accent-text);
+  border-radius: var(--radius-lg);
+  background: var(--ui-color-card);
+  box-shadow: var(--ui-shadow-raised);
+}
+.ak-review > h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.ak-issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3);
+  list-style: none;
+  border: var(--control-border) solid var(--ui-color-danger);
+  border-radius: var(--radius);
+  color: var(--ui-color-danger);
+}
+.ak-line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--control-border) solid var(--ui-color-border-soft);
+  border-radius: var(--radius);
+  background: var(--ui-color-card);
+}
+.ak-line legend {
+  padding: 0 var(--space-2);
+  font-weight: 700;
+  color: var(--ui-color-accent-text);
+}
+.ak-line-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+}
+.ak-line-fields > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.ak-line-fields :is(input, select) {
+  width: 100%;
+}
+.ak-line label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.ak-clarify {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--ui-color-warning);
+  border-radius: var(--radius);
+  background: var(--ui-color-raised);
+}
+.ak-clarify p {
+  margin: 0;
+  font-weight: 600;
+}
+.ak-clarify ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ak-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ---------- Uncertainty badge ---------- */
+.ak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem var(--space-2);
+  border: var(--control-border) solid currentColor;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.ak-badge[data-status='confirmed'] {
+  color: var(--ui-color-success);
+}
+.ak-badge[data-status='needs_review'] {
+  color: var(--ui-color-warning);
+}
+.ak-badge[data-status='missing'] {
+  color: var(--ui-color-danger);
+  border-style: dashed;
+}
+.ak-badge[data-status='unmatched'] {
+  color: var(--ui-color-danger);
+}
+
+/* ---------- Pipeline inspector ---------- */
+.pipeline-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.ak-stage {
+  padding: var(--space-3);
+  border: var(--control-border) solid var(--ui-color-border-soft);
+  border-radius: var(--radius);
+  background: var(--ui-color-card);
+}
+.ak-stage h4,
+.ak-stage h5 {
+  margin: 0 0 var(--space-1);
+}
+.ak-stage h4 {
+  color: var(--ui-color-accent-text);
+}
+.ak-stage mark {
+  background: transparent;
+  color: var(--ui-color-accent-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Empty state, mascot, loading ---------- */
+.ak-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 2px dashed var(--ui-color-border-soft);
+  border-radius: var(--radius-lg);
+  background: transparent;
+}
+.ak-empty-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.ak-empty-text p {
+  margin: 0;
+  color: var(--ui-color-ink);
+}
+.ak-empty-lead {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ui-color-accent-text);
+}
+/* Signature moment: the ghost drifts slowly. Reduced motion holds it still. */
+.ak-ghost {
+  flex: none;
+  animation: ak-float 3.4s var(--ease-standard) infinite;
+}
+.ak-ghost-still {
+  animation: none;
+}
+.ak-icon {
+  flex: none;
+  vertical-align: middle;
+}
+.ak-loading-placeholder {
+  min-height: 2rem;
+}
+.ak-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--ui-color-muted);
+}
+.ak-loading-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ui-color-accent);
+  animation: ak-pulse-dot 1s var(--ease-standard) infinite;
+}
+
+/* ---------- App chrome ---------- */
+.ak-app-header,
+.ak-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.ak-topbar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--space-3) var(--page-pad) 0;
+}
+.ak-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ui-color-ink);
+  text-decoration: none;
+}
+.ak-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ak-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--ui-color-ink);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+.ak-nav a:hover {
+  background: var(--ui-color-raised);
+}
+/* Current page: underline plus weight, so it is not colour alone. */
+.ak-nav a[aria-current='page'] {
+  background: var(--ui-color-raised);
+  color: var(--ui-color-accent-text);
+  box-shadow: inset 0 -2px 0 var(--ui-color-accent-text);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.ak-row-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border: var(--control-border) solid var(--ui-color-border-soft);
+  border-radius: var(--radius);
+  background: var(--ui-color-card);
+  color: var(--ui-color-ink);
+  text-decoration: none;
+  transition: border-color var(--motion-fast) var(--ease-standard);
+}
+.ak-row-link:hover {
+  border-color: var(--ui-color-accent-text);
+}
+.ak-spooky-hint {
+  margin: 0;
+  color: var(--ui-color-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Haunted scenery (backdrop, flicker, peek, celebrate) ---------- */
+.ak-haunt {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ak-haunt > * {
+  position: absolute;
+}
+.ak-haunt-moon {
+  top: 1.5rem;
+  right: max(1rem, calc(50vw - 34rem));
+  width: clamp(72px, 12vw, 120px);
+  height: auto;
+  opacity: 0.55;
+}
+.ak-haunt-web {
+  top: 0;
+  left: 0;
+  width: clamp(96px, 14vw, 140px);
+  height: auto;
+}
+.ak-haunt-spider {
+  animation: ak-dangle 6s var(--ease-standard) infinite;
+  transform-origin: 100px 0;
+}
+.ak-haunt-bat {
+  opacity: 0.9;
+  will-change: transform;
+}
+.ak-haunt-bat-1 {
+  top: 18vh;
+  left: -40px;
+  animation: ak-bat-fly 38s linear infinite;
+}
+.ak-haunt-bat-2 {
+  top: 34vh;
+  left: -40px;
+  transform: scale(0.7);
+  animation: ak-bat-fly 52s linear -18s infinite;
+}
+.ak-haunt-bat-3 {
+  top: 9vh;
+  left: -40px;
+  transform: scale(0.55);
+  animation: ak-bat-fly 64s linear -40s infinite;
+}
+.ak-haunt-fog {
+  left: -25%;
+  bottom: -6vh;
+  width: 150%;
+  height: 26vh;
+  background: radial-gradient(closest-side, var(--ui-haunt-fog), transparent);
+  animation: ak-fog-drift 40s ease-in-out infinite alternate;
+}
+.ak-haunt-fog-2 {
+  bottom: -10vh;
+  animation-duration: 56s;
+  animation-direction: alternate-reverse;
+}
+
+/* The Order pumpkin flickers like a candle inside. */
+.ak-pumpkin-flicker {
+  animation: ak-flicker 4.2s steps(1, end) infinite;
+}
+
+/* Empty-state ghost peeks in once, then floats (the float lives on .ak-ghost). */
+.ak-empty-peek {
+  display: inline-flex;
+  flex: none;
+  animation: ak-peek var(--motion-slow) var(--ease-emphasized) both;
+}
+
+/* Saved/finalized flourish: a ghost rises and fades once. */
+.ak-celebrate {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: var(--space-2);
+  animation: ak-rise 1.6s var(--ease-enter) forwards;
+}
+
+/* Scenery belongs to Haunted only. */
+:root[data-theme='classic'] .ak-haunt,
+:root[data-theme='classic'] .ak-celebrate {
+  display: none;
+}
+:root[data-theme='classic'] .ak-pumpkin-flicker,
+:root[data-theme='classic'] .ak-empty-peek {
+  animation: none;
+}
+
+@keyframes ak-bat-fly {
+  0% {
+    transform: translate(0, 0) scale(var(--bat-scale, 1));
+  }
+  25% {
+    transform: translate(30vw, -3vh) scale(var(--bat-scale, 1));
+  }
+  50% {
+    transform: translate(60vw, 2vh) scale(var(--bat-scale, 1));
+  }
+  75% {
+    transform: translate(90vw, -2vh) scale(var(--bat-scale, 1));
+  }
+  100% {
+    transform: translate(calc(100vw + 80px), 1vh) scale(var(--bat-scale, 1));
+  }
+}
+.ak-haunt-bat-2 {
+  --bat-scale: 0.7;
+}
+.ak-haunt-bat-3 {
+  --bat-scale: 0.55;
+}
+@keyframes ak-fog-drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+@keyframes ak-dangle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+@keyframes ak-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  31% {
+    opacity: 0.82;
+  }
+  34% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.9;
+  }
+  64% {
+    opacity: 1;
+  }
+}
+@keyframes ak-peek {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ak-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+/* ---------- Theme toggle ---------- */
+.ak-theme-toggle[aria-pressed='true'] {
+  border-color: var(--ui-color-accent-text);
+}
+
+/* ---------- Motion ---------- */
+@keyframes ak-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes ak-pulse {
+  0% {
+    box-shadow:
+      0 0 0 8px var(--ui-color-card),
+      0 0 0 8px color-mix(in srgb, var(--ui-color-danger) 55%, transparent);
+  }
+  100% {
+    box-shadow:
+      0 0 0 8px var(--ui-color-card),
+      0 0 0 24px transparent;
+  }
+}
+@keyframes ak-pulse-dot {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes ak-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-ghost,
+  .ak-mic-recording,
+  .ak-loading-dot,
+  .ak-btn[aria-busy='true']::after,
+  .ak-haunt *,
+  .ak-pumpkin-flicker,
+  .ak-empty-peek {
+    animation: none !important;
+  }
+  /* Bats would freeze off-screen at their start point; park them in view instead. */
+  .ak-haunt-bat-1 {
+    transform: translate(62vw, 0);
+  }
+  .ak-haunt-bat-2 {
+    transform: translate(24vw, 0) scale(0.7);
+  }
+  .ak-haunt-bat-3 {
+    transform: translate(78vw, 0) scale(0.55);
+  }
+  /* A rising ghost is pure motion: skip it. The "saved" text still says it all. */
+  .ak-celebrate {
+    display: none;
+  }
+}
+
+@media print {
+  .ak-ghost,
+  .ak-theme-toggle,
+  .ak-topbar,
+  .ak-haunt,
+  .ak-celebrate {
+    display: none;
+  }
+}

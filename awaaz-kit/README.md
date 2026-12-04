@@ -12,6 +12,7 @@ Awaaz Kit is a two-app starter kit for small shops. Start with the [patched Orde
 **Patched build, December 2, 2026:** These public apps use the checked parser fix. The [original order](https://awaazkit.vercel.app/order/) and [original bill](https://awaazkit.vercel.app/bill/) apps still use the old parser. The desktop replay does not prove human shop speech or phone performance.
 
 - [Project source, license, and Kiro files](https://github.com/iamaanahmad/awaaz-kit)
+- [Patched app source for the public judge build](./patched-source/) (complete tracked source from local `0bc4e5d`, including the parser fix and its checks; the original repository still runs the old parser)
 - [Replacement demo recording guide](./demo-recording-guide.md)
 - [Judge walkthrough with labelled speech evidence](./judge-walkthrough.md)
 - [Project description and Kiro write-up](./devpost-entry.md)

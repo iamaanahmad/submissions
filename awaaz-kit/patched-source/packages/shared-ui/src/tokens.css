@@ -1,0 +1,260 @@
+/* Design tokens shared by both apps.
+   Two independent switches live on <html>:
+     data-app="order" | "bill"        picks the accent
+     data-theme="haunted" | "classic" picks the palette (haunted is the default)
+   packages/shared-ui/src/contrast.test.ts parses this file and asserts WCAG AA for every
+   text/background and accent pair below. Edit values and the test together. */
+
+:root {
+  --ui-font-sans:
+    'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Spacing scale (4px base). Components use these, not raw rem values. */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.5rem; /* 24 */
+  --space-6: 2rem; /* 32 */
+  --space-7: 3rem; /* 48 */
+  --page-pad: var(--space-4);
+  --section-gap: var(--space-5);
+  --stack-gap: var(--space-3);
+
+  /* Shape. One radius per role. */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Controls. Every button and field shares one height, padding and border convention. */
+  --size-touch: 44px;
+  --control-h: var(--size-touch);
+  --control-h-lg: 56px;
+  --control-px: var(--space-4);
+  --control-border: 1px;
+  --control-font-weight: 650;
+
+  /* One focus system for both themes: ink ring with a surface-coloured gap. */
+  --focus-ring: 3px solid var(--ui-color-ink);
+  --focus-ring-offset: 2px;
+
+  /* Motion by role. Exits are faster than entrances. */
+  --motion-instant: 100ms;
+  --motion-fast: 180ms;
+  --motion-base: 280ms;
+  --motion-slow: 480ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Haunted palette (default). */
+  color-scheme: dark;
+  --ui-color-surface: #0f0b14;
+  --ui-color-card: #1e1430;
+  --ui-color-raised: #2a1b45;
+  --ui-color-field: #130d1f;
+  --ui-color-ink: #f3eee4;
+  --ui-color-muted: #bdb1d1;
+  --ui-color-border: #8f7bbf;
+  --ui-color-border-soft: #3b2a5e;
+  --ui-color-danger: #ff8a80;
+  --ui-color-danger-contrast: #2a0a08;
+  --ui-color-warning: #ffc46b;
+  --ui-color-success: #7ee2a0;
+  --ui-color-focus-halo: #0f0b14;
+  --ui-ghost-body: #f3eee4;
+  --ui-ghost-eye: #1e1430;
+  /* Haunted scenery. Deliberately low contrast against the surface so it never competes with
+     text; it sits behind content and carries no meaning. Not used in Classic. */
+  --ui-haunt-moon: #e9e1cf;
+  --ui-haunt-crater: #cfc4ad;
+  --ui-haunt-bat: #3b2a5e;
+  --ui-haunt-web: #2e2148;
+  --ui-haunt-fog: rgb(143 123 191 / 0.1);
+  /* Elevation only for things that float above the page (menus, the review panel). */
+  --ui-shadow-raised: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px rgb(0 0 0 / 0.35);
+
+  /* Defaults mirror Order Awaaz until an app sets data-app. */
+  --ui-color-accent: #ff7a1a;
+  --ui-color-accent-contrast: #1a0b00;
+  --ui-color-accent-text: #ff7a1a;
+}
+
+/* Haunted accents. Pumpkin orange for Order, ghostly mint for Bill. */
+[data-app='order'] {
+  --ui-color-accent: #ff7a1a;
+  --ui-color-accent-contrast: #1a0b00;
+  --ui-color-accent-text: #ff7a1a;
+}
+
+[data-app='bill'] {
+  --ui-color-accent: #54e0c2;
+  --ui-color-accent-contrast: #04201a;
+  --ui-color-accent-text: #54e0c2;
+}
+
+/* Classic: the original clean light theme. */
+:root[data-theme='classic'] {
+  color-scheme: light;
+  --ui-color-surface: #fbf8f3;
+  --ui-color-accent: #e8710a;
+  --ui-color-accent-contrast: #1b1b1f;
+  --ui-color-accent-text: #9a4a00;
+  --ui-color-card: #ffffff;
+  --ui-color-raised: #f3ece2;
+  --ui-color-field: #ffffff;
+  --ui-color-ink: #1b1b1f;
+  --ui-color-muted: #52525b;
+  --ui-color-border: #71717a;
+  --ui-color-border-soft: #d4d4d8;
+  --ui-color-danger: #b42318;
+  --ui-color-danger-contrast: #ffffff;
+  --ui-color-warning: #92400e;
+  --ui-color-success: #166534;
+  --ui-color-focus-halo: #ffffff;
+  --ui-ghost-body: #ffffff;
+  --ui-ghost-eye: #1b1b1f;
+  --ui-shadow-raised: 0 1px 2px rgb(27 27 31 / 0.06), 0 8px 24px rgb(27 27 31 / 0.08);
+}
+
+[data-theme='classic'][data-app='order'] {
+  --ui-color-accent: #e8710a;
+  --ui-color-accent-contrast: #1b1b1f;
+  --ui-color-accent-text: #9a4a00;
+  --ui-color-surface: #fbf8f3;
+}
+
+[data-theme='classic'][data-app='bill'] {
+  --ui-color-accent: #0f766e;
+  --ui-color-accent-contrast: #ffffff;
+  --ui-color-accent-text: #0f766e;
+  --ui-color-surface: #f6faf9;
+}
+
+/* Tailwind v4 theme bridge so utilities such as bg-accent and text-ink work. */
+@theme inline {
+  --font-sans: var(--ui-font-sans);
+  --color-ink: var(--ui-color-ink);
+  --color-muted: var(--ui-color-muted);
+  --color-border: var(--ui-color-border);
+  --color-border-soft: var(--ui-color-border-soft);
+  --color-danger: var(--ui-color-danger);
+  --color-danger-contrast: var(--ui-color-danger-contrast);
+  --color-warning: var(--ui-color-warning);
+  --color-success: var(--ui-color-success);
+  --color-accent: var(--ui-color-accent);
+  --color-accent-contrast: var(--ui-color-accent-contrast);
+  --color-accent-text: var(--ui-color-accent-text);
+  --color-surface: var(--ui-color-surface);
+  --color-card: var(--ui-color-card);
+  --color-raised: var(--ui-color-raised);
+  --color-field: var(--ui-color-field);
+}
+
+/* Receipts and printouts always use plain black on white, whatever the theme. */
+@media print {
+  :root:root:root {
+    --ui-color-surface: #ffffff;
+    --ui-color-card: #ffffff;
+    --ui-color-raised: #ffffff;
+    --ui-color-field: #ffffff;
+    --ui-color-ink: #000000;
+    --ui-color-muted: #333333;
+    --ui-color-border: #666666;
+    --ui-color-border-soft: #999999;
+    --ui-shadow-raised: none;
+  }
+}
+
+/* Checkbox / radio marks, drawn in the accent-contrast colour of each theme and app. */
+:root,
+[data-app='order'] {
+  --ui-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231a0b00' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ui-dash-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%231a0b00' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+[data-app='bill'] {
+  --ui-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2304201a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ui-dash-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%2304201a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+[data-theme='classic'][data-app='order'] {
+  --ui-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231b1b1f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ui-dash-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%231b1b1f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+[data-theme='classic'][data-app='bill'] {
+  --ui-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ui-dash-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--ui-font-sans);
+  color: var(--ui-color-ink);
+  background-color: var(--ui-color-surface);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 44px minimum touch targets (Req 17.2). */
+button,
+[role='button'],
+a[href],
+input:not([type='hidden']),
+select,
+textarea,
+summary {
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+}
+
+/* Checkboxes and radios sit inside a 44px label row (.ak-check), so the box itself is smaller. */
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Always-visible keyboard focus (Req 17.5). One system: an ink ring outside a gap in the
+   surface colour, so it reads on accent fills, dark Haunted cards and light Classic pages. */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Utility class for components that need the target size explicitly. */
+.touch-target {
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion (Req 17.8): every motion token collapses, and stray animations stop. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0.01ms;
+    --motion-fast: 0.01ms;
+    --motion-base: 0.01ms;
+    --motion-slow: 0.01ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
