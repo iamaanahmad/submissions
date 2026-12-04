@@ -25,6 +25,7 @@ Awaaz Kit is a two-app starter kit for small shops. Start with the [patched Orde
 - [Bill app patched-audio check](./evidence/awaaz-bill-patched-audio-20261201.png) (local build, same lecture, zero lines)
 - [Public patched order audio check](./evidence/public-order-lecture-20261202.png) (December 2 build, recorded human lecture, zero items)
 - [Public patched bill audio check](./evidence/public-bill-lecture-20261202.png) (same build and lecture, zero lines)
+- [Second public audio replay, order and bill](./evidence/second-lecture-public-replay-20261204.md) (different recorded human lecture; zero false lines in both apps)
 - [Exact false lines from both live review screens](./evidence/lecture-false-lines-20261129.md) (transcript replay; not a new audio check)
 - [November 30 repeat of the 20-clip speech check](./evidence/voice-benchmark-mucs-20261130.json) (25.4% word error rate, unchanged)
 - [Kiroween 2026 rules](https://kiroween.devpost.com/rules)
@@ -61,7 +62,8 @@ The typed flows work in the live apps. November 27 desktop checks fed one synthe
 | One recorded human Hinglish lecture clip through a desktop fake microphone | Transcript produced; three false items | Transcript produced; three false lines | The lecture was unrelated to shopping. Neither draft was saved. |
 | The same recorded lecture through the patched local apps on December 1 | Transcript produced; zero order items | Transcript produced; zero bill lines | Desktop fake microphone and phone-sized viewport; the live apps still use the old parser. |
 | The same recorded lecture through the public patched build on December 2 | Transcript produced; zero order items | Transcript produced; zero bill lines | Desktop fake microphone and phone-sized viewport; the original live apps still use the old parser. |
+| A different recorded lecture through the public patched build on December 4 | Transcript produced; zero order items | Transcript produced; zero bill lines | Desktop fake microphone; this does not test human shop speech or phone hardware. |
 
-The [November 25 model benchmark](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/model-benchmark.md) and [November 30 repeat](./evidence/voice-benchmark-mucs-20261130.json) each measured **25.4% word error rate** on the same 20 Hindi-English lecture clips. All 20 transcripts and per-clip scores matched. The parser patch does not change speech recognition. This benchmark does not measure shop-request accuracy. December 2 browser checks showed zero draft lines in both public patched apps for one recorded lecture clip. The original live apps still need the patch.
+The [November 25 model benchmark](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/model-benchmark.md) and [November 30 repeat](./evidence/voice-benchmark-mucs-20261130.json) each measured **25.4% word error rate** on the same 20 Hindi-English lecture clips. All 20 transcripts and per-clip scores matched. The parser patch does not change speech recognition. This benchmark does not measure shop-request accuracy. December 2 and 4 browser checks showed zero draft lines in both public patched apps for two different recorded lecture clips. The original live apps still need the patch.
 
 This folder is the entry-copy package. The application source lives in the linked Awaaz Kit repository.
