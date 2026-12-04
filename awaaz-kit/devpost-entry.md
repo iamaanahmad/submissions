@@ -18,7 +18,7 @@ The [original app repository](https://github.com/iamaanahmad/awaaz-kit) has the 
 2. Open the [patched Bill Awaaz](https://awaaz-kit-patched-20261202.sandy-root-2090.chatgpt.site/bill/). If the catalog is empty, use **Reset demo** on its About page. Choose a labelled sample or type `तीन किलो आलू और दो किलो प्याज और एक किलो टमाटर`. Review the lines and the total shown by the app before saving the cash memo.
 3. Compare the two app folders in the [public source](https://github.com/iamaanahmad/awaaz-kit/tree/main/apps). The [reuse proof](https://github.com/iamaanahmad/awaaz-kit/blob/main/docs/reuse-proof.md) traces their shared engine imports.
    The [judge walkthrough](https://github.com/iamaanahmad/submissions/blob/submission/awaaz-kit/awaaz-kit/judge-walkthrough.md) labels the desktop speech evidence and its limits.
-4. Watch the replacement public demo once Amaan records and publishes it. Confirm its link before adding it to the entry.
+4. Watch the replacement public demo once Amaan records and publishes it. Confirm its link before adding it to the entry. Open the [Kiroween entry manager](https://devpost.com/submit-to/31667-kiroween-2026/manage/submissions) while signed in. Complete the form before December 4 at 22:00 UTC.
 
 ## What the voice checks show
 
