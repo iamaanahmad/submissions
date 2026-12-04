@@ -59,10 +59,10 @@ index 9860ea6..7212f9f 100644
      const d = adapter.parse('2 kg atta aur 1 kg chawal', ctx());
      expect(d.lines).toHaveLength(2);
 diff --git a/packages/intent-engine/src/segment.speech.test.ts b/packages/intent-engine/src/segment.speech.test.ts
-index a71fc67..45ec785 100644
+index a71fc67..8e6ecc9 100644
 --- a/packages/intent-engine/src/segment.speech.test.ts
 +++ b/packages/intent-engine/src/segment.speech.test.ts
-@@ -54,4 +54,16 @@ describe('item segmentation for spoken orders', () => {
+@@ -54,4 +54,20 @@ describe('item segmentation for spoken orders', () => {
    it('keeps a multi-word product together and does not split on "de do"', () => {
      expect(lines('2 kilo basmati chawal de do')).toEqual([['basmati chawal', 2000, 'kg']]);
    });
@@ -73,6 +73,10 @@ index a71fc67..45ec785 100644
 +
 +  it('does not turn a human lecture transcript into shopping items', () => {
 +    expect(lines('libreoffice impress में एक प्रस्तुति document बनाना और बुनियादी formatting के इस spoken tutorial में आपका स्वागत है')).toEqual([]);
++  });
++
++  it('does not turn a second recorded lecture transcript into shopping items', () => {
++    expect(lines('यहाँ हम अपने operating system के रूप में genu linux और libreoffice version 334 का उपयोग कर रहे हैं')).toEqual([]);
 +  });
 +
 +  it('keeps a short unitless shop request for review', () => {
