@@ -1,9 +1,9 @@
 diff --git a/tests/e2e/voice-bill-offline.e2e.ts b/tests/e2e/voice-bill-offline.e2e.ts
 new file mode 100644
-index 0000000..60d7985
+index 0000000..964cb97
 --- /dev/null
 +++ b/tests/e2e/voice-bill-offline.e2e.ts
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,78 @@
 +import { test, expect, onboardDemoShop, resetDemoShop, BILL_URL } from './fixtures';
 +import {
 +  HAVE_MODEL,
@@ -15,7 +15,13 @@ index 0000000..60d7985
 +} from './voice-helpers';
 +
 +// The committed WAV is a synthetic English shop request, not a human recording.
-+test.use(micFrom('order-en-sugar-rice.wav'));
++const microphone = micFrom('order-en-sugar-rice.wav');
++test.use({
++  launchOptions: {
++    ...microphone.launchOptions,
++    executablePath: process.env.CHROME_BIN,
++  },
++});
 +
 +test.describe('Spoken bill works offline', () => {
 +  test.skip(!HAVE_MODEL, SKIP_REASON);
@@ -57,6 +63,22 @@ index 0000000..60d7985
 +    await page.getByRole('link', { name: /New Bill/ }).click();
 +    await expect(page.getByText(/Voice is ready on this device/)).toBeVisible();
 +    await recordBill();
++    expect(model.hits()).toBe(before);
++
++    await page.getByRole('button', { name: 'Review lines' }).click();
++    await expect(page.getByRole('heading', { name: 'Lines' })).toBeVisible();
++    await page.getByRole('button', { name: 'Review bill' }).click();
++    const finalize = page.getByRole('button', { name: 'Finalize' });
++    await expect(finalize).toBeEnabled();
++    await finalize.click();
++    const status = page.getByRole('status').filter({ hasText: /Receipt #/ });
++    await expect(status).toBeVisible();
++    const receipt = /Receipt #(\S+?)\.$/.exec(((await status.textContent()) ?? '').trim())?.[1];
++    expect(receipt).toBeTruthy();
++
++    await page.goto(`${BILL_URL}bills`);
++    await page.reload();
++    await expect(page.getByRole('link', { name: new RegExp(receipt ?? '') })).toHaveCount(1);
 +    expect(model.hits()).toBe(before);
 +  });
 +});
