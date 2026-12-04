@@ -2,6 +2,14 @@
 
 The checked parser fix is public, but the original [Order Awaaz](https://awaazkit.vercel.app/order/) and [Bill Awaaz](https://awaazkit.vercel.app/bill/) still run the old parser. Amaan can move the fix into `iamaanahmad/awaaz-kit` from a local checkout with write access.
 
+## Repository access check
+
+On December 4, a dry-run push from the patched original-repository checkout stopped before changing GitHub. The credential lease returned this non-secret rejection:
+
+> `no upstream credential for iamaanahmad/awaaz-kit: HTTP 409: "iamaanahmad/awaaz-kit belongs to this project's own GitHub account. Use the normal project credential so branch protection and the configured code-delivery policy still apply."`
+
+The original repository is readable, but this project still needs its normal GitHub write credential for that repository. Do not paste a token into the patch or this guide. The steps below remain a manual fallback for Amaan until the project connection works.
+
 ## Apply and check
 
 Run these commands in a clean checkout of [the original app repository](https://github.com/iamaanahmad/awaaz-kit). Use Node 20 or newer. The repo pins pnpm 10.13.1.
