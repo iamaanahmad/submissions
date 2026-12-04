@@ -87,6 +87,8 @@ Use Node.js 22.23.4 or newer in the supported 22.x line, or another version in `
 
 ## Install in Jira
 
+Before registration, follow the [owner setup guide](owner-setup.md). It separates the owner's Forge CLI token from the app's read-only Jira permission and lists the checks that still need a real account.
+
 Use an Atlassian developer account and a Jira Cloud development site. Run `forge login`, then `forge register`, `forge deploy`, and `forge install`. Forge registration adds the app ID to `manifest.yml`; no account ID or secret belongs in this repository. Open any Jira issue and select **Issue Proof** in its issue panel.
 
 The app uses the current viewer's Jira permissions and the `read:jira-work` scope. A viewer without access sees an error, not another user's issue data. No external API or paid service is required.
