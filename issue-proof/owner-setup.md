@@ -21,10 +21,22 @@ forge login
 forge whoami
 forge register
 forge lint
-forge deploy
-forge install
+forge deploy -e production
+forge install -e production
 ```
 
-The CLI prompts for the token. `forge register` assigns a new app ID and owner. Atlassian [warns that registering an already registered app again creates another app ID](https://developer.atlassian.com/platform/forge/cli-reference/register/). Save the registered `manifest.yml` change without saving the token. Then open a Jira Cloud issue and run the panel against real owner, subtask, and blocking-link states.
+The CLI prompts for the token. `forge register` assigns a new app ID and owner. Atlassian [warns that registering an already registered app again creates another app ID](https://developer.atlassian.com/platform/forge/cli-reference/register/). Save the registered `manifest.yml` change without saving the token. Install on the owner's Jira site first. Then run the [judge scenario](judge-scenario.md) against real owner, subtask, and blocking-link states.
+
+## Make the judge installation link
+
+The owner's CLI installation only covers that owner's site. Codegeist also requires a link that lets judges install the working app in their test site.
+
+1. Confirm the live Jira scenario passes on the production deployment. Do not share a link based only on the local simulated walkthrough.
+2. Open the app in the [Atlassian developer console](https://developer.atlassian.com/console/myapps/) and select **Distribution**.
+3. Under **Distribution controls**, select **Edit**, choose **Sharing**, and save the app details. **Sharing within organization** can exclude external judges.
+4. Select **Jira** as the Atlassian app for installation. Copy the generated installation link.
+5. Open that link in a separate eligible Jira site admin session. Confirm it offers the production app and the expected Jira permission. Save the link for the Devpost form.
+
+Atlassian's [sharing guide](https://developer.atlassian.com/platform/forge/distribute-your-apps/#start-sharing-your-app) requires a production deploy before sharing. A site's admin must install the app. If the link or outside-site installation fails, record the exact error and do not claim judge access.
 
 The current proof stops at local simulated Jira replies. A live installation, judge access, public demo, and Devpost receipt are still required for Codegeist.
