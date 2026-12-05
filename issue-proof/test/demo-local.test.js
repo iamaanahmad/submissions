@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { demoReports } from '../scripts/demo-local.js';
 
-test('local walkthrough checks completed, unfinished, reopened, and unowned Jira work', async () => {
-  const [ready, blocked, reopenedLink, inactiveOwner] = await demoReports();
+test('local walkthrough checks completed, unfinished, reopened, unowned, and edited Jira work', async () => {
+  const [ready, blocked, reopenedLink, inactiveOwner, edited] = await demoReports();
   assert.equal(ready.ready, true);
   assert.equal(ready.passed, ready.total);
   assert.equal(ready.checks.length, ready.total);
@@ -21,4 +21,7 @@ test('local walkthrough checks completed, unfinished, reopened, and unowned Jira
   assert.ok(inactiveOwner.passed < inactiveOwner.total);
   assert.match(inactiveOwner.nextAction, /inactive in Jira/i);
   assert.equal(inactiveOwner.handoffSummary, null);
+  assert.equal(edited.ready, false);
+  assert.match(edited.nextAction, /main Jira issue changed during this check/i);
+  assert.equal(edited.handoffSummary, null);
 });

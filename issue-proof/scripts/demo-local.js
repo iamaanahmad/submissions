@@ -61,6 +61,12 @@ const inactiveOwnerIssue = {
   }
 };
 
+const changedDuringCheckIssue = {
+  ...baseIssue,
+  id: '10006',
+  key: 'DEMO-6'
+};
+
 export async function demoReports() {
   const today = new Date();
   const target = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
@@ -69,10 +75,12 @@ export async function demoReports() {
     ['Ready handoff', baseIssue],
     ['Missing demo proof', blockedIssue],
     ['Reopened linked blocker', staleLinkedIssue],
-    ['Inactive owner', inactiveOwnerIssue]
+    ['Inactive owner', inactiveOwnerIssue],
+    ['Edited during check', changedDuringCheckIssue]
   ];
   return Promise.all(scenarios.map(async ([scenario, fixture]) => {
     const issue = { ...fixture, fields: { ...fixture.fields, duedate: dueDate } };
+    let parentReads = 0;
     const requestJira = async (path) => ({
       ok: true,
       json: async () => path.includes('/issue/DEMO-4?')
@@ -80,9 +88,23 @@ export async function demoReports() {
           id: '10004', key: 'DEMO-4',
           fields: { status: { name: 'In progress', statusCategory: { key: 'indeterminate' } }, resolution: null }
         }
-        : structuredClone(issue)
+        : (() => {
+          const current = structuredClone(issue);
+          parentReads += 1;
+          if (scenario === 'Edited during check' && parentReads > 1) {
+            current.fields.summary = 'Changed while Issue Proof checked it';
+          }
+          return current;
+        })()
     });
-    const result = assessIssue(await fetchIssue(requestJira, issue.id, 15000, issue.id), localToday(today));
+    let result;
+    try {
+      result = assessIssue(await fetchIssue(requestJira, issue.id, 15000, issue.id), localToday(today));
+    } catch (error) {
+      if (scenario !== 'Edited during check') throw error;
+      return { scenario, issue: issue.key, ready: false, nextAction: error.message,
+        checks: [], handoffSummary: null };
+    }
     const checkedAtMs = Date.now();
     const report = {
       ...result, checkedAtMs, checkedAtMonotonicMs: performance.now(),
