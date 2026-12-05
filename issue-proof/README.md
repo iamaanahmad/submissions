@@ -10,6 +10,7 @@ Issue Proof is a Forge panel that checks whether a Jira issue is ready for hando
 4. Reopen a blocking subtask or deactivate its owner. A new check blocks handoff and names the reason.
 
 The local walkthrough reproduces ready, unfinished, reopened-blocker, and inactive-owner cases with simulated Jira replies. It is not a live Jira installation. Run it with `npm run demo:local` after `npm install`.
+Its JSON now includes each check, the next action, and a handoff summary only for the ready case. These synthetic results help plan the required live Jira video; they are not that video.
 
 **Contest status:** Source checks pass locally. Forge registration, a live Jira installation, judge access, a public video, and a Devpost receipt remain unverified.
 

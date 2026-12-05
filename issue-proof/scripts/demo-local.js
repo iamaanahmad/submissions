@@ -1,6 +1,7 @@
 import { assessIssue, localToday } from '../src/checks.js';
 import { fetchIssue } from '../src/issue-request.js';
 import { handoffStatus } from '../src/handoff-status.js';
+import { handoffSummary } from '../src/handoff-summary.js';
 
 // Synthetic Jira data for reviewing the checker before an Atlassian account is connected.
 const baseIssue = {
@@ -64,7 +65,13 @@ export async function demoReports() {
   const today = new Date();
   const target = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
   const dueDate = localToday(target);
-  return Promise.all([baseIssue, blockedIssue, staleLinkedIssue, inactiveOwnerIssue].map(async (fixture) => {
+  const scenarios = [
+    ['Ready handoff', baseIssue],
+    ['Missing demo proof', blockedIssue],
+    ['Reopened linked blocker', staleLinkedIssue],
+    ['Inactive owner', inactiveOwnerIssue]
+  ];
+  return Promise.all(scenarios.map(async ([scenario, fixture]) => {
     const issue = { ...fixture, fields: { ...fixture.fields, duedate: dueDate } };
     const requestJira = async (path) => ({
       ok: true,
@@ -80,18 +87,22 @@ export async function demoReports() {
     const report = {
       ...result, checkedAtMs, checkedAtMonotonicMs: performance.now(),
       checkedDay: localToday(today), checkedManually: true,
-      contextIssueId: issue.id, contextIssueKey: issue.key
+      contextIssueId: issue.id, contextIssueKey: issue.key,
+      checkedAt: new Date(checkedAtMs).toISOString()
     };
     const status = handoffStatus(report, {
       currentIssueId: issue.id, currentIssueKey: issue.key,
       today: localToday(today), now: checkedAtMs, monotonicNow: performance.now()
     });
     return {
+      scenario,
       issue: issue.key,
       passed: result.passed,
       total: result.total,
       ready: status.ready,
-      nextAction: status.nextAction
+      nextAction: status.nextAction,
+      checks: result.checks,
+      handoffSummary: handoffSummary(report, status)
     };
   }));
 }
