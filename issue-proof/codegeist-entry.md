@@ -28,6 +28,8 @@ The app owner must register, deploy, and install Issue Proof on a Jira Cloud sit
 
 After installation, a judge can open a Jira issue, select the Issue Proof panel, and select **Check again**. Completing the owner, deadline, acceptance, and blocker evidence should produce a current handoff summary. Reopening a blocking issue or making the assigned owner inactive should block handoff on a new check.
 
+The [judge scenario](judge-scenario.md) gives the exact sample issue and checks for this live flow after installation.
+
 The required public video must show this flow in the live app. The local walkthrough is not a substitute for that video.
 
 ## Entry gates
