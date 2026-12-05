@@ -14,6 +14,8 @@ Its JSON now includes each check, the next action, and a handoff summary only fo
 
 **Contest status:** Source checks pass locally. Forge registration, a live Jira installation, judge access, a public video, and a Devpost receipt remain unverified.
 
+The [Codegeist entry text](codegeist-entry.md) gives judges a concise, source-backed project description and lists the evidence still needed before submission.
+
 ## How the safety check works
 
 Checks with linked Jira work allow extra time for two direct reads per issue, with a one-minute limit.
