@@ -25,7 +25,9 @@ forge deploy -e production
 forge install -e production
 ```
 
-The CLI prompts for the token. `forge register` assigns a new app ID and owner. Atlassian [warns that registering an already registered app again creates another app ID](https://developer.atlassian.com/platform/forge/cli-reference/register/). Save the registered `manifest.yml` change without saving the token. Install on the owner's Jira site first. Then run the [judge scenario](judge-scenario.md) against real owner, subtask, and blocking-link states.
+The CLI prompts for the token. `forge register` assigns a new app ID and owner. Atlassian [warns that registering an already registered app again creates another app ID](https://developer.atlassian.com/platform/forge/cli-reference/register/). Save the registered `manifest.yml` change without saving the token.
+
+Install on a Jira site you administer, then run the [judge scenario](judge-scenario.md) against real owner, subtask, and blocking-link states. If you do not have a Jira development site, Atlassian's [Forge setup guide](https://developer.atlassian.com/platform/forge/getting-started/) supports `forge install --demo-site` and offers to provision a seeded demo site. The demo site is for live testing; it is not the public judge installation link.
 
 ## Make the judge installation link
 
