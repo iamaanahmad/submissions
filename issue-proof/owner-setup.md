@@ -2,6 +2,15 @@
 
 Issue Proof needs an Atlassian account owner before it can run in live Jira. The public source and local tests do not create an app installation or a judge link.
 
+## Five-minute owner handoff
+
+1. Open [Atlassian API tokens](https://id.atlassian.com/manage-profile/security/api-tokens) while signed in as the account that will own Issue Proof.
+2. Select **Create API token with scopes**, choose **Forge** as the app, and keep Atlassian's recommended Forge scopes. Name the token `issue-proof-forge` and choose an expiry you can manage. A narrower scope set has not been tested here.
+3. Add that account's email as `FORGE_EMAIL` and the new token as `FORGE_API_TOKEN` in this project's secure connection or secret fields. Do not paste the token into chat, GitHub, or the entry package.
+4. Tell the agent when both fields are available. The agent can then register Issue Proof, run Forge lint, and test it in live Jira.
+
+The email must match the token's Atlassian account. The owner token uses **Forge** scopes; the app's `read:jira-work` permission is a separate Jira scope. The [Forge setup guide](https://developer.atlassian.com/platform/forge/getting-started/) documents the token choice and environment variable names. These steps prepare access only; they do not create a judge link or contest receipt.
+
 ## Create the owner token
 
 1. Sign in as the app owner at [Atlassian API tokens](https://id.atlassian.com/manage-profile/security/api-tokens).
