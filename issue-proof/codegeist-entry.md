@@ -30,13 +30,15 @@ After installation, a judge can open a Jira issue, select the Issue Proof panel,
 
 The [judge scenario](judge-scenario.md) gives the exact sample issue and checks for this live flow after installation.
 
-The required public video must show this flow in the live app. The local walkthrough is not a substitute for that video.
+The required video must show this flow in the live app and be public on YouTube. Keep it under five minutes. Judges need not watch beyond that point. The local walkthrough is not a substitute for that video.
 
 ## Entry gates
 
 - Forge registration and a live Jira installation are unverified.
-- A public judge installation link and a live-app video under five minutes are missing.
+- A public judge installation link and a live-app video under five minutes on YouTube are missing.
 - Entrant facts and Devpost sign-in are unverified.
 - No Codegeist submission receipt exists.
 
 Check the [official Codegeist rules](https://codegeist2026.devpost.com/rules) before submitting. The published deadline is December 22, 2026 at noon Pacific time.
+
+The December 7 rules check confirms the Software Teams category and Forge with Jira as the entry path. Amaan is 22, and India is not among the listed exclusions. Sponsor, judge, and household ties remain unverified. Prize eligibility is not yet confirmed.
