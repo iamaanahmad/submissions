@@ -88,6 +88,18 @@ The local walkthrough sends ready, unfinished, stale linked-work, and inactive-o
 
 Use Node.js 22.23.4 or newer in the supported 22.x line, or another version in `package.json`'s engine range. `npm run check` runs local tests. After the app owner registers the app, `npm run lint:forge` checks the Forge manifest. Forge registration and installation require the app owner's Atlassian account.
 
+On December 7, 2026, the pinned Forge CLI 15.1.0 reached this registration gate under Node.js 22.23.4. The command exited with code 1. This is the exact output:
+
+```text
+Warning: Your version of Forge CLI is out of date. We recommend you update to the latest version to get the latest features and bug fixes.
+Run npm install -g @forge/cli@latest to update from version 15.1.0 to 16.1.0.
+
+
+Error: Invalid app details in the manifest.yml file. Register your app by running forge register.
+
+Rerunning the command with --verbose may give more details.
+```
+
 ## Install in Jira
 
 Before registration, follow the [owner setup guide](owner-setup.md). It separates the owner's Forge CLI token from the app's read-only Jira permission and lists the checks that still need a real account.
